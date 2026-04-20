@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+.dark body {
+  @apply bg-night text-paper;
+}
+
+/* Thin, unobtrusive scrollbar */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply bg-paper-sunk;
+  border-radius: 6px;
+}
+.dark *::-webkit-scrollbar-thumb {
+  @apply bg-night-sunk;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Markdown typography inside messages */
+.prose-chat {
+  line-height: 1.65;
+}
+.prose-chat p {
+  margin: 0.5em 0;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  @apply font-semibold;
+  margin: 1em 0 0.4em;
+}
+.prose-chat h1 { font-size: 1.35rem; }
+.prose-chat h2 { font-size: 1.15rem; }
+.prose-chat h3 { font-size: 1.05rem; }
+.prose-chat ul,
+.prose-chat ol {
+  padding-left: 1.25em;
+  margin: 0.5em 0;
+}
+.prose-chat ul { list-style: disc; }
+.prose-chat ol { list-style: decimal; }
+.prose-chat li { margin: 0.25em 0; }
+.prose-chat a {
+  @apply text-accent underline underline-offset-2;
+}
+.prose-chat code {
+  @apply bg-paper-sunk px-1 py-0.5 rounded font-mono text-[0.92em];
+}
+.dark .prose-chat code {
+  @apply bg-night-sunk;
+}
+.prose-chat pre {
+  @apply bg-paper-sunk font-mono text-[0.9em] rounded-xl p-4 my-3 overflow-auto;
+}
+.dark .prose-chat pre {
+  @apply bg-night-sunk;
+}
+.prose-chat pre code {
+  background: transparent;
+  padding: 0;
+}
+.prose-chat blockquote {
+  border-left: 3px solid theme("colors.paper.sunk");
+  padding-left: 0.8em;
+  color: theme("colors.ink.muted");
+  margin: 0.7em 0;
+}
+.dark .prose-chat blockquote {
+  border-left-color: theme("colors.night.sunk");
+}
+
+/* Streaming caret */
+.caret::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  @apply text-ink-muted;
+  animation: caretBlink 1s steps(1) infinite;
+}
